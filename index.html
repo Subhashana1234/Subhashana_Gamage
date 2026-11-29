@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subhashana Gamage — Data Analyst & Analytics Solution Builder</title>
+  <meta name="description" content="Personal portfolio of Subhashana Gamage — Data Analyst & Analytics Solution Builder specializing in Power BI, Oracle OTBI, SQL Data Warehousing, Python, and Full-Stack Operational Web Apps." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      var saved = localStorage.getItem('portfolio-theme');
+      if (saved === 'light' || saved === 'dark') {
+        document.documentElement.setAttribute('data-theme', saved);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- =====================================================================
+       Navigation Bar
+       ===================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <ul class="nav-links">
+        <li><a href="#capabilities">What I Do</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Toggle Dark / Light Mode">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+          </svg>
+        </button>
+        <a href="#contact" class="btn btn-primary btn-sm">Hire / Connect</a>
+        <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+    <a href="#capabilities">What I Do</a>
+    <a href="#experience">Experience &amp; Education</a>
+    <a href="#projects">Featured Projects</a>
+    <a href="#leadership">Community &amp; Leadership</a>
+    <a href="#contact">Get In Touch</a>
+    <a href="CV/Subhashana%20Gamage%20CV.pdf" download="Subhashana_Gamage_CV.pdf" class="btn btn-primary btn-sm" style="margin-top:8px;">Download CV (PDF)</a>
+  </nav>
+
+  <!-- =====================================================================
+       STEP 1: Scroll-Animated Hero (Sticky Canvas + /frames Sequence)
+       ===================================================================== -->
+  <section class="hero-scroll-track" id="hero-track">
+    <div class="hero-sticky">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="hero-text-box">
+          <div class="hero-eyebrow">
+            <span class="pulse-dot"></span>
+            <span>BSc Industrial Statistics &amp; Mathematical Finance</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span>Subhashana</span>
+            <span class="hero-title-sub">Gamage</span>
+          </h1>
+          <p class="hero-role" style="color:#a5b4fc;">Data Analyst &amp; Analytics Solution Builder</p>
+          <p class="hero-summary">
+            Turning complex ERP, procurement, and operational datasets into real-time Power BI, OTBI, and SQL intelligence—while building full-stack web tools that replace manual workflows.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">
+              <span>Explore Projects</span>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M5 12h14M13 5l7 7-7 7" />
+              </svg>
+            </a>
+            <a href="CV/Subhashana%20Gamage%20CV.pdf" download="Subhashana_Gamage_CV.pdf" class="btn btn-secondary">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span>Download CV</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- True 3D Rotating Interactive Saturn Globe (Projects, Volunteering, Experience) -->
+        <div class="hero-globe-stage" id="hero-globe-stage" aria-label="Interactive 3D Saturn portfolio globe">
+          <div class="globe-glow"></div>
+          <canvas id="globe-canvas"></canvas>
+
+          <!-- 3D Spherical Orbiting Image Nodes (Front bright, Back hidden behind globe) -->
+          <button type="button" class="globe-node" data-globe-node data-lat="28" data-lon="0" data-target="#leadership-astro" aria-label="Astronomy Outreach">
+            <img src="Volunteering/Astronomical%20Society/Astro%20Logo.jpg" alt="Astronomy" />
+            <span class="globe-node-label">Astronomy</span>
+          </button>
+
+          <button type="button" class="globe-node" data-globe-node data-lat="-22" data-lon="45" data-target="#projects" data-filter="web" aria-label="UnitFlow Web App">
+            <img src="Projects/1.UnitFlow/1.png" alt="UnitFlow" />
+            <span class="globe-node-label">UnitFlow</span>
+          </button>
+
+          <button type="button" class="globe-node" data-globe-node data-lat="18" data-lon="90" data-target="#experience-sagt" aria-label="SAGT Experience">
+            <img src="Experience/SAGT/SAGT%20logo.jpg" alt="SAGT" />
+            <span class="globe-node-label">SAGT Port</span>
+          </button>
+
+          <button type="button" class="globe-node" data-globe-node data-lat="-32" data-lon="135" data-target="#projects" data-filter="bi" aria-label="Pizza BI Dashboard">
+            <img src="Projects/7.Pizza%20Delivery%20Performance%20%20&%20%20Delay%20Analysis%20Dashboard/1.jpg" alt="Pizza BI" />
+            <span class="globe-node-label">Pizza BI</span>
+          </button>
+
+          <button type="button" class="globe-node" data-globe-node data-lat="34" data-lon="180" data-target="#leadership-sasnaka" aria-label="Sasnaka Sansada">
+            <img src="Volunteering/Sasnaka/Sasnaka%20Logo.jpg" alt="Sasnaka" />
+            <span class="globe-node-label">Sasnaka</span>
+          </button>
+
+          <button type="button" class="globe-node" data-globe-node data-lat="-14" data-lon="225" data-target="#projects" data-filter="bi" aria-label="Oracle OTBI Dashboards">
+            <img src="Projects/3.Procurement%20Analytics%20Purchase%20Requisition%20&%20Order%20Monitoring%20via%20Oracle%20OTBI/Capex%20Open%20PO.jpg" alt="Oracle OTBI" />
+            <span class="globe-node-label">Oracle OTBI</span>
+          </button>
+
+          <button type="button" class="globe-node" data-globe-node data-lat="22" data-lon="270" data-target="#projects" data-filter="de" aria-label="SQL Data Warehouse">
+            <img src="Projects/5.End-to-End%20Data%20Warehousing%20Integrating%20ERP%20&%20CRM%20Data%20in%20SQL/Data%20Architecture.png" alt="SQL Warehouse" />
+            <span class="globe-node-label">SQL ETL</span>
+          </button>
+
+          <button type="button" class="globe-node" data-globe-node data-lat="-28" data-lon="315" data-target="#projects" data-filter="de" aria-label="Balangoda Climate Study">
+            <img src="Projects/4.Climate%20Change,%20Farming%20Practices%20&%20Livelihood%20Conditions%20of%20Rural%20Farmers(Balangoda%20Region)/1.jpg" alt="Balangoda Study" />
+            <span class="globe-node-label">Balangoda</span>
+          </button>
+
+          <button type="button" class="globe-node" data-globe-node data-lat="48" data-lon="60" data-target="#experience-edu" aria-label="University of Colombo">
+            <img src="Education/University%20of%20colombo.jpg" alt="Education" />
+            <span class="globe-node-label">UoC BSc</span>
+          </button>
+
+          <button type="button" class="globe-node" data-globe-node data-lat="-45" data-lon="255" data-target="#projects" data-filter="web" aria-label="SAGT Item Tracker">
+            <img src="Projects/2.SAGT%20External%20Repair%20Item%20Tracker/Dashboard.jpg" alt="SAGT Item Tracker" />
+            <span class="globe-node-label">SAGT Item Tracker</span>
+          </button>
+
+          <!-- 3D Curved Text Tags Orbiting on the Globe -->
+          <span class="globe-text-tag" data-globe-text data-lat="5" data-lon="25">Projects</span>
+          <span class="globe-text-tag" data-globe-text data-lat="-6" data-lon="115">Experience</span>
+          <span class="globe-text-tag" data-globe-text data-lat="10" data-lon="205">Volunteering</span>
+          <span class="globe-text-tag" data-globe-text data-lat="-8" data-lon="295">BI &amp; Analytics</span>
+
+          <span class="globe-hint">Drag to spin &bull; Click any node</span>
+        </div>
+      </div>
+
+      <div class="hero-scroll-cue" id="hero-scroll-cue">
+        <span>Scroll</span>
+        <div class="scroll-bar"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STEP 2: What I Do — Core Capabilities (3-Column Editorial Grid)
+       ===================================================================== -->
+  <section class="section" id="capabilities">
+    <div class="container">
+      <!-- Profile Strip with Auto-Changing 3-Image Personal Reel -->
+      <div class="profile-strip">
+        <div class="profile-avatar-wrap">
+          <div class="profile-avatar-reel" data-reel data-no-controls>
+            <img src="My%20Images/Second%20One.jpeg" alt="Subhashana Gamage — Formal Portrait" class="reel-slide active" data-lightbox />
+            <img src="My%20Images/Main%20Image.png" alt="Subhashana Gamage — Corporate Portrait" class="reel-slide" data-lightbox />
+            <img src="My%20Images/forth_one_cropped.jpeg" alt="Subhashana Gamage — Graduation Ceremony" class="reel-slide" data-lightbox />
+          </div>
+        </div>
+        <div>
+          <span class="section-kicker">Professional Profile</span>
+          <h2 style="font-family:var(--font-display); font-size:1.55rem; margin-bottom:8px;">
+            Turning Complex Data into <span class="gradient-text">Clear Decisions</span> &amp; <span class="gradient-text">Working Tools</span>
+          </h2>
+          <p style="color:var(--text-secondary); font-size:0.96rem;">
+            I turn raw datasets into clear, decision-ready insights by combining statistical rigor, data cleaning, and IT skills using Excel, Python, and visualization tools. With a BSc in Industrial Statistics &amp; Mathematical Finance from the University of Colombo, I approach every project with analytical precision—collaborating across teams to translate real-world business problems into practical solutions with clear communication and accountability. Driven by continuous learning, I actively explore modern analytics and data science workflows to deliver measurable value wherever I work.
+          </p>
+          <div class="profile-pillars">
+            <span class="pill accent">Power BI</span>
+            <span class="pill accent">SQL</span>
+            <span class="pill accent">Python</span>
+            <span class="pill accent">n8n</span>
+            <span class="pill accent">OTBI</span>
+            <span class="pill accent">ERP System</span>
+            <span class="pill accent">Excel</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <span class="section-kicker">Expertise &amp; Services</span>
+        <h2 class="section-title">Core Capabilities</h2>
+      </div>
+
+      <div class="capabilities-grid">
+        <!-- Card 1 -->
+        <article class="capability-card">
+          <div class="capability-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 3v18h18" />
+              <rect x="7" y="10" width="3" height="7" rx="1" />
+              <rect x="12" y="6" width="3" height="11" rx="1" />
+              <rect x="17" y="13" width="3" height="4" rx="1" />
+            </svg>
+          </div>
+          <h3 class="capability-title">Business Intelligence &amp; ERP Analytics</h3>
+          <p class="capability-desc">
+            Designing real-time Oracle Fusion OTBI &amp; Power BI dashboards, automated Excel VBA pipelines, and dynamic DAX KPI models for Procurement, CapEx, Finance, and Supply Chain teams.
+          </p>
+          <div class="pill-list">
+            <span class="pill accent">Power BI</span>
+            <span class="pill accent">Oracle OTBI</span>
+            <span class="pill">DAX</span>
+            <span class="pill">Power Query</span>
+            <span class="pill">Excel VBA</span>
+            <span class="pill">Tableau</span>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="capability-card">
+          <div class="capability-icon cyan">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="2" y="3" width="20" height="14" rx="2" />
+              <path d="M8 21h8M12 17v4" />
+            </svg>
+          </div>
+          <h3 class="capability-title">Operational Web App Development</h3>
+          <p class="capability-desc">
+            Replacing error-prone manual spreadsheets with centralized, role-based web applications featuring approval workflows, real-time cloud sync, and interactive geospatial views.
+          </p>
+          <div class="pill-list">
+            <span class="pill accent">React.js</span>
+            <span class="pill accent">TypeScript</span>
+            <span class="pill">PHP &amp; MySQL</span>
+            <span class="pill">Firebase</span>
+            <span class="pill">GeoJSON</span>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="capability-card">
+          <div class="capability-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <ellipse cx="12" cy="5" rx="9" ry="3" />
+              <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+              <path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3" />
+            </svg>
+          </div>
+          <h3 class="capability-title">Data Engineering &amp; Statistical Modeling</h3>
+          <p class="capability-desc">
+            Architecting Medallion (Bronze/Silver/Gold) SQL Server data warehouses, Databricks ETL pipelines, and conducting rigorous statistical &amp; ML research in Python and SPSS.
+          </p>
+          <div class="pill-list">
+            <span class="pill accent">SQL Server</span>
+            <span class="pill accent">Python</span>
+            <span class="pill">Databricks</span>
+            <span class="pill">ETL / Star Schema</span>
+            <span class="pill">SPSS</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STEP 2: Experience & Education Two-Column Timeline
+       ===================================================================== -->
+  <section class="section section-alt" id="experience">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Career &amp; Academic Background</span>
+        <h2 class="section-title">Experience &amp; Education</h2>
+        <p class="section-subtitle">
+          Hands-on industry analytics at Sri Lanka's premier container terminal paired with a quantitative foundation in Industrial Statistics &amp; Mathematical Finance.
+        </p>
+      </div>
+
+      <div class="timeline-grid">
+        <!-- Left Column: Experience -->
+        <div>
+          <h3 class="timeline-col-title">
+            <span style="color:var(--emerald);">01.</span> Professional Experience
+          </h3>
+
+          <div class="timeline-list">
+            <!-- SAGT -->
+            <article class="timeline-item" id="experience-sagt">
+              <div class="timeline-head">
+                <div class="org-brand">
+                  <img src="Experience/SAGT/SAGT%20logo.jpg" alt="SAGT Logo" class="org-logo" />
+                  <div>
+                    <div class="timeline-role">Data Analyst</div>
+                    <div class="timeline-org">South Asia Gateway Terminals (SAGT), Port of Colombo</div>
+                  </div>
+                </div>
+                <span class="timeline-date">Apr 2026 – Sep 2026</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Developed real-time Oracle Fusion OTBI dashboards and automated Power BI &amp; Excel VBA reports for Procurement, Finance, and Supply Chain teams.</li>
+                <li>Analyzed purchase order (PO), requisition (POR), and supply chain KPIs to accelerate pending approvals.</li>
+                <li>Designed and built the SAGT External Repair Item Tracker web app, replacing manual spreadsheets between Stores and Procurement.</li>
+              </ul>
+              <div style="display:flex; gap:8px; margin-top:12px;">
+                <img src="Experience/SAGT/1.jpeg" alt="SAGT Port of Colombo Workspace" data-lightbox class="photo-thumb" style="width:68px; height:48px;" />
+                <img src="Experience/SAGT/2.jpeg" alt="SAGT Analytics Team" data-lightbox class="photo-thumb" style="width:68px; height:48px;" />
+                <img src="Experience/SAGT/3.jpeg" alt="SAGT Terminal Operations" data-lightbox class="photo-thumb" style="width:68px; height:48px;" />
+              </div>
+            </article>
+
+            <!-- SyntecxHub -->
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <div class="org-brand">
+                  <img src="Experience/SyntecxHub/SyntecxHub%20Logo.jpg" alt="SyntecxHub Logo" class="org-logo" />
+                  <div>
+                    <div class="timeline-role">Virtual Internship — Data Analytics</div>
+                    <div class="timeline-org">SyntecxHub</div>
+                  </div>
+                </div>
+                <span class="timeline-date">Jun 2026 – Jul 2026</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Applied SQL, Power BI, and Excel to end-to-end virtual industry projects, transforming raw datasets into actionable executive insights.</li>
+                <li>Strengthened business problem-solving, stakeholder storytelling, and dashboard design workflows.</li>
+              </ul>
+              <div style="display:flex; align-items:center; gap:10px; margin-top:12px;">
+                <img src="Experience/SyntecxHub/Certificate.jpg" alt="SyntecxHub Data Analytics Certificate" data-lightbox class="photo-thumb" style="width:86px; height:58px;" />
+                <span style="font-size:0.8rem; color:var(--text-muted);">Click to view verified certificate</span>
+              </div>
+            </article>
+
+            <!-- Freelance -->
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <div>
+                  <div class="timeline-role">Freelance Data Analyst</div>
+                  <div class="timeline-org">Independent Research &amp; Analytics</div>
+                </div>
+                <span class="timeline-date">Jan 2025 – May 2026</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Performed data cleaning, statistical modeling, and interactive visualization for academic and field research datasets using Excel, SPSS, Python, and Power BI.</li>
+              </ul>
+            </article>
+
+            <!-- People's Bank -->
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <div>
+                  <div class="timeline-role">Internship Trainee</div>
+                  <div class="timeline-org">People's Bank, Akuressa</div>
+                </div>
+                <span class="timeline-date">Feb 2022 – May 2022</span>
+              </div>
+              <ul class="timeline-bullets">
+                <li>Assisted in daily banking operations, structured record management, and customer service workflows.</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
+        <!-- Right Column: Education & Certifications -->
+        <div>
+          <h3 class="timeline-col-title">
+            <span style="color:var(--cyan);">02.</span> Education &amp; Certifications
+          </h3>
+
+          <div class="timeline-list">
+            <!-- UoC -->
+            <article class="timeline-item" id="experience-edu">
+              <div class="timeline-head">
+                <div class="org-brand">
+                  <img src="Education/University%20of%20colombo.jpg" alt="University of Colombo" class="org-logo" />
+                  <div>
+                    <div class="timeline-role">BSc in Industrial Statistics &amp; Mathematical Finance</div>
+                    <div class="timeline-org">University of Colombo</div>
+                  </div>
+                </div>
+                <span class="timeline-date">2023 – 2026</span>
+              </div>
+              <p style="color:var(--text-secondary); font-size:0.89rem;">
+                Quantitative degree combining statistical inference, stochastic modeling, operations research, and financial mathematics.
+              </p>
+            </article>
+
+            <!-- ICBT -->
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <div class="org-brand">
+                  <img src="Education/ICBT.png" alt="ICBT Campus" class="org-logo" />
+                  <div>
+                    <div class="timeline-role">Diploma in Information Technology &amp; English</div>
+                    <div class="timeline-org">ICBT Campus</div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <!-- St Thomas -->
+            <article class="timeline-item">
+              <div class="timeline-head">
+                <div class="org-brand">
+                  <img src="Education/St%20Thomas%20College.jpg" alt="St. Thomas' College, Matara" class="org-logo" />
+                  <div>
+                    <div class="timeline-role">G.C.E. Advanced Level — Physical Science Stream</div>
+                    <div class="timeline-org">St. Thomas' College, Matara</div>
+                  </div>
+                </div>
+                <span class="timeline-date">2021</span>
+              </div>
+            </article>
+          </div>
+
+          <!-- Key Certifications -->
+          <div class="cert-box">
+            <h4 style="font-family:var(--font-display); font-size:1.05rem;">Verified Certifications</h4>
+            <div class="cert-grid">
+              <div class="cert-item">
+                <span class="cert-badge">&#10003;</span>
+                <div><strong>Data Analysis &amp; Visualization with Power BI</strong><br /><span style="color:var(--text-muted);">Microsoft</span></div>
+              </div>
+              <div class="cert-item">
+                <span class="cert-badge">&#10003;</span>
+                <div><strong>Databases &amp; SQL for Data Science with Python</strong><br /><span style="color:var(--text-muted);">IBM</span></div>
+              </div>
+              <div class="cert-item">
+                <span class="cert-badge">&#10003;</span>
+                <div><strong>Introduction to Data Analytics</strong><br /><span style="color:var(--text-muted);">IBM</span></div>
+              </div>
+              <div class="cert-item">
+                <span class="cert-badge">&#10003;</span>
+                <div><strong>Data Visualization in Tableau &amp; Python</strong><br /><span style="color:var(--text-muted);">Udemy</span></div>
+              </div>
+              <div class="cert-item">
+                <span class="cert-badge">&#10003;</span>
+                <div><strong>Supervised ML: Regression &amp; Classification</strong><br /><span style="color:var(--text-muted);">DeepLearning.AI</span></div>
+              </div>
+              <div class="cert-item">
+                <span class="cert-badge">&#10003;</span>
+                <div><strong>AI / ML Engineer</strong><br /><span style="color:var(--text-muted);">SLIIT</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STEP 3: Video-Showcase Featured Projects
+       ===================================================================== -->
+  <section class="section" id="projects">
+    <div class="container">
+      <div class="projects-header-row">
+        <div>
+          <span class="section-kicker">Portfolio Showcase</span>
+          <h2 class="section-title" style="margin-bottom:6px;">Featured Projects</h2>
+          <p class="section-subtitle">Interactive video &amp; live-screen showcases of production web apps, ERP dashboards, and data warehouses.</p>
+        </div>
+
+        <div class="filter-tabs" role="tablist" aria-label="Project categories">
+          <button class="filter-tab active" data-filter="all">All</button>
+          <button class="filter-tab" data-filter="bi">BI &amp; Dashboards</button>
+          <button class="filter-tab" data-filter="web">Full-Stack Web Apps</button>
+          <button class="filter-tab" data-filter="de">Data Engineering &amp; Research</button>
+        </div>
+      </div>
+
+      <div class="projects-stack">
+
+        <!-- 1. Unitflow Islandwide Tracking System -->
+        <article class="project-showcase-card" data-category="web">
+          <div class="browser-frame">
+            <div class="browser-topbar">
+              <div class="traffic-lights"><span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span></div>
+              <div class="browser-url">unitflow-islandwide.web.app</div>
+              <span class="live-badge">GALLERY</span>
+            </div>
+            <div class="browser-viewport" data-reel data-manual>
+              <img src="Projects/1.UnitFlow/1.png" alt="Unitflow Islandwide Map" class="reel-slide active" data-lightbox />
+              <img src="Projects/1.UnitFlow/2.png" alt="Unitflow Dispatch Verification" class="reel-slide" data-lightbox />
+              <img src="Projects/1.UnitFlow/3.png" alt="Unitflow District Analytics" class="reel-slide" data-lightbox />
+              <img src="Projects/1.UnitFlow/4.png" alt="Unitflow Sales Rep Mobile View" class="reel-slide" data-lightbox />
+              <img src="Projects/1.UnitFlow/5.png" alt="Unitflow Inventory Risk" class="reel-slide" data-lightbox />
+              <img src="Projects/1.UnitFlow/6.png" alt="Unitflow Field Visit Log" class="reel-slide" data-lightbox />
+              <img src="Projects/1.UnitFlow/7.png" alt="Unitflow Admin Console" class="reel-slide" data-lightbox />
+              <img src="Projects/1.UnitFlow/8.png" alt="Unitflow Stock Velocity" class="reel-slide" data-lightbox />
+              <img src="Projects/1.UnitFlow/9.png" alt="Unitflow Public Overview" class="reel-slide" data-lightbox />
+              <div class="reel-controls"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="project-meta-top">
+              <span class="project-category-tag">Full-Stack Web App</span>
+              <span class="pill accent">Live Production</span>
+            </div>
+            <h3 class="project-title">Unitflow — Islandwide Inventory, Sales &amp; Unit Tracking System</h3>
+            <div class="psi-block">
+              <p><strong>Problem:</strong> Disconnected spreadsheets across 25 Sri Lankan districts caused stock discrepancies, blind spots in physical shelf inventory, and delayed dispatch reconciliation.</p>
+              <p><strong>Solution:</strong> Engineered a live cloud-synced web platform with an interactive GeoJSON/TopoJSON district map, two-way dispatch-vs-received verification, field visit logging, and role-based views (Admin, Sales Rep Mobile, Public).</p>
+            </div>
+            <div class="pill-list">
+              <span class="pill">TypeScript</span>
+              <span class="pill">Firebase Firestore</span>
+              <span class="pill">GeoJSON / TopoJSON</span>
+              <span class="pill">HTML / CSS</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-gallery="unitflow">View All 9 Screens</button>
+              <a href="https://github.com/Subhashana1234" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub Profile &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2. SAGT External Repair Item Tracker -->
+        <article class="project-showcase-card" data-category="web">
+          <div class="browser-frame">
+            <div class="browser-topbar">
+              <div class="traffic-lights"><span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span></div>
+              <div class="browser-url">sagt-internal/repair-tracker</div>
+              <span class="live-badge">GALLERY</span>
+            </div>
+            <div class="browser-viewport" data-reel data-manual>
+              <img src="Projects/2.SAGT%20External%20Repair%20Item%20Tracker/Dashboard.jpg" alt="SAGT Item Tracker Dashboard" class="reel-slide active" data-lightbox />
+              <img src="Projects/2.SAGT%20External%20Repair%20Item%20Tracker/Dashboard%202.jpg" alt="SAGT Item Tracker Analytics" class="reel-slide" data-lightbox />
+              <img src="Projects/2.SAGT%20External%20Repair%20Item%20Tracker/MasterSheet%20Page.jpg" alt="SAGT MasterSheet Page" class="reel-slide" data-lightbox />
+              <img src="Projects/2.SAGT%20External%20Repair%20Item%20Tracker/Procurement%20Process.jpg" alt="SAGT Procurement Process" class="reel-slide" data-lightbox />
+              <img src="Projects/2.SAGT%20External%20Repair%20Item%20Tracker/Repair%20Item%20Dispatch%20page.jpg" alt="SAGT Repair Item Dispatch Page" class="reel-slide" data-lightbox />
+              <div class="reel-controls"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="project-meta-top">
+              <span class="project-category-tag">Full-Stack Web App</span>
+              <span class="pill accent">Port of Colombo</span>
+            </div>
+            <h3 class="project-title">SAGT External Repair Item Tracker</h3>
+            <div class="psi-block">
+              <p><strong>Problem:</strong> Stores and Procurement teams tracked external equipment repairs via a shared manual Excel sheet, leading to duplicate entries, missed approvals, and overdue items.</p>
+              <p><strong>Solution:</strong> Built a centralized PHP + React.js + MySQL web application covering repair requests, multi-stage approvals, vendor dispatch, item receipts, and an automated overdue-alert dashboard.</p>
+            </div>
+            <div class="pill-list">
+              <span class="pill">PHP</span>
+              <span class="pill">React.js</span>
+              <span class="pill">MySQL</span>
+              <span class="pill">XAMPP</span>
+              <span class="pill">HTML / CSS</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-gallery="sagt">Inspect 5 Screenshots</button>
+              <a href="https://github.com/Subhashana1234" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3. Oracle Fusion CapEx & Finance Dashboards -->
+        <article class="project-showcase-card" data-category="bi">
+          <div class="browser-frame">
+            <div class="browser-topbar">
+              <div class="traffic-lights"><span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span></div>
+              <div class="browser-url">oracle-fusion-erp/otbi-analytics</div>
+              <span class="live-badge">GALLERY</span>
+            </div>
+            <div class="browser-viewport" data-reel data-manual>
+              <img src="Projects/3.Procurement%20Analytics%20Purchase%20Requisition%20&%20Order%20Monitoring%20via%20Oracle%20OTBI/Capex%20Open%20PO.jpg" alt="CapEx Open PO OTBI Dashboard" class="reel-slide active" data-lightbox />
+              <img src="Projects/3.Procurement%20Analytics%20Purchase%20Requisition%20&%20Order%20Monitoring%20via%20Oracle%20OTBI/Capex%20Pending%20POR.jpg" alt="CapEx Pending POR OTBI Dashboard" class="reel-slide" data-lightbox />
+              <img src="Projects/3.Procurement%20Analytics%20Purchase%20Requisition%20&%20Order%20Monitoring%20via%20Oracle%20OTBI/Canteen%20Open%20PO.jpg" alt="Canteen Open PO Monitoring" class="reel-slide" data-lightbox />
+              <img src="Projects/3.Procurement%20Analytics%20Purchase%20Requisition%20&%20Order%20Monitoring%20via%20Oracle%20OTBI/Screenshot%202026-09-15%20152904.png" alt="Oracle Fusion CapEx Analytics View 1" class="reel-slide" data-lightbox />
+              <img src="Projects/3.Procurement%20Analytics%20Purchase%20Requisition%20&%20Order%20Monitoring%20via%20Oracle%20OTBI/Screenshot%202026-09-15%20153335.png" alt="Oracle Fusion CapEx Analytics View 2" class="reel-slide" data-lightbox />
+              <img src="Projects/3.Procurement%20Analytics%20Purchase%20Requisition%20&%20Order%20Monitoring%20via%20Oracle%20OTBI/Screenshot%202026-09-15%20153842.png" alt="Oracle Fusion CapEx Analytics View 3" class="reel-slide" data-lightbox />
+              <div class="reel-controls"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="project-meta-top">
+              <span class="project-category-tag">BI &amp; Dashboards</span>
+              <span class="pill accent">Oracle Fusion ERP</span>
+            </div>
+            <h3 class="project-title">Oracle Fusion CapEx &amp; Finance Analytics Dashboards</h3>
+            <div class="psi-block">
+              <p><strong>Problem:</strong> Pending Purchase Orders (POs) and Purchase Requisitions (PORs) across departments lacked real-time visibility, slowing down CapEx closure and budget tracking.</p>
+              <p><strong>Solution:</strong> Built real-time Oracle Transactional Business Intelligence (OTBI) and Power BI dashboards tracking department-wise PO/POR counts, CapEx spend, and pending approval bottlenecks.</p>
+            </div>
+            <div class="pill-list">
+              <span class="pill">Oracle OTBI</span>
+              <span class="pill">Oracle Fusion ERP</span>
+              <span class="pill">Power BI</span>
+              <span class="pill">SQL</span>
+              <span class="pill">Financial Analytics</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-gallery="oracle">View Dashboard Gallery (6)</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4. SQL Server Medallion Data Warehouse -->
+        <article class="project-showcase-card" data-category="de">
+          <div class="browser-frame">
+            <div class="browser-topbar">
+              <div class="traffic-lights"><span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span></div>
+              <div class="browser-url">github.com/Subhashana1234/sql-data-warehouse</div>
+              <span class="live-badge">ARCHITECTURE</span>
+            </div>
+            <div class="browser-viewport" data-reel data-manual>
+              <img src="Projects/5.End-to-End%20Data%20Warehousing%20Integrating%20ERP%20&%20CRM%20Data%20in%20SQL/Data%20Architecture.png" alt="Medallion Data Architecture" class="reel-slide active" data-lightbox />
+              <img src="Projects/5.End-to-End%20Data%20Warehousing%20Integrating%20ERP%20&%20CRM%20Data%20in%20SQL/Intergration%20Model.png" alt="ERP & CRM Integration Model" class="reel-slide" data-lightbox />
+              <img src="Projects/5.End-to-End%20Data%20Warehousing%20Integrating%20ERP%20&%20CRM%20Data%20in%20SQL/Sales%20Data%20Mart(Star%20Schema).png" alt="Sales Data Mart Star Schema" class="reel-slide" data-lightbox />
+              <div class="reel-controls"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="project-meta-top">
+              <span class="project-category-tag">Data Engineering &amp; Research</span>
+              <span class="pill accent">Medallion ETL</span>
+            </div>
+            <h3 class="project-title">SQL Server Medallion Data Warehouse</h3>
+            <div class="psi-block">
+              <p><strong>Problem:</strong> Siloed ERP and CRM CSV exports had inconsistent keys, dirty records, and no unified analytical schema for customer, product, and sales reporting.</p>
+              <p><strong>Solution:</strong> Architected a modern SQL Server warehouse with Bronze (raw ingestion), Silver (cleansing &amp; standardization), and Gold (Star Schema data mart) ETL pipelines.</p>
+            </div>
+            <div class="pill-list">
+              <span class="pill">SQL Server</span>
+              <span class="pill">T-SQL ETL</span>
+              <span class="pill">Data Modeling</span>
+              <span class="pill">Star Schema</span>
+              <span class="pill">ERP &amp; CRM</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-gallery="sql">View Architecture (3)</button>
+              <a href="https://github.com/Subhashana1234" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">View on GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5. Balangoda Rural Farming Climate Study (REAL MP4 VIDEO) -->
+        <article class="project-showcase-card" data-category="de">
+          <div class="browser-frame">
+            <div class="browser-topbar">
+              <div class="traffic-lights"><span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span></div>
+              <div class="browser-url">research/balangoda-climate-study.pbix</div>
+              <span class="live-badge">LIVE VIDEO</span>
+            </div>
+            <div class="browser-viewport">
+              <video autoplay loop muted playsinline>
+                <source src="Projects/4.Climate%20Change,%20Farming%20Practices%20&%20Livelihood%20Conditions%20of%20Rural%20Farmers(Balangoda%20Region)/Farmers%20Dashboard%20Video.mp4" type="video/mp4" />
+              </video>
+            </div>
+          </div>
+
+          <div>
+            <div class="project-meta-top">
+              <span class="project-category-tag">Data Engineering &amp; Research</span>
+              <span class="pill accent">Primary Survey</span>
+            </div>
+            <h3 class="project-title">Balangoda Rural Farming Climate Study</h3>
+            <div class="psi-block">
+              <p><strong>Problem:</strong> Rural farming communities in Balangoda face shifting climate patterns, yet local agricultural planners lacked structured primary-data evidence on livelihood impacts.</p>
+              <p><strong>Solution:</strong> Conducted primary field survey research, cleaned and statistically analyzed farmer responses, and built an interactive Power BI dashboard surfacing climate awareness, crop shifts, and core farmer challenges.</p>
+            </div>
+            <div class="pill-list">
+              <span class="pill">Power BI</span>
+              <span class="pill">Statistical Analysis</span>
+              <span class="pill">Excel</span>
+              <span class="pill">Survey Research</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-gallery="balangoda">Explore Study Screens (4)</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6. Pizza Delivery Performance Dashboard -->
+        <article class="project-showcase-card" data-category="bi">
+          <div class="browser-frame">
+            <div class="browser-topbar">
+              <div class="traffic-lights"><span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span></div>
+              <div class="browser-url">powerbi/pizza-delivery-performance</div>
+              <span class="live-badge">GALLERY</span>
+            </div>
+            <div class="browser-viewport" data-reel data-manual>
+              <img src="Projects/7.Pizza%20Delivery%20Performance%20%20&%20%20Delay%20Analysis%20Dashboard/1.jpg" alt="Pizza Delivery Executive Overview" class="reel-slide active" data-lightbox />
+              <img src="Projects/7.Pizza%20Delivery%20Performance%20%20&%20%20Delay%20Analysis%20Dashboard/2.jpg" alt="Delivery Delay Drivers" class="reel-slide" data-lightbox />
+              <img src="Projects/7.Pizza%20Delivery%20Performance%20%20&%20%20Delay%20Analysis%20Dashboard/3.jpg" alt="Peak Hour & Route Analysis" class="reel-slide" data-lightbox />
+              <img src="Projects/7.Pizza%20Delivery%20Performance%20%20&%20%20Delay%20Analysis%20Dashboard/4.jpg" alt="Field Parameter Dynamic KPIs" class="reel-slide" data-lightbox />
+              <img src="Projects/7.Pizza%20Delivery%20Performance%20%20&%20%20Delay%20Analysis%20Dashboard/5.jpg" alt="Operational Efficiency Breakdown" class="reel-slide" data-lightbox />
+              <div class="reel-controls"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="project-meta-top">
+              <span class="project-category-tag">BI &amp; Dashboards</span>
+              <span class="pill accent">Dynamic DAX</span>
+            </div>
+            <h3 class="project-title">Pizza Delivery Performance &amp; Delay Analysis Dashboard</h3>
+            <div class="psi-block">
+              <p><strong>Problem:</strong> Operations managers needed to pinpoint why deliveries were delayed across peak windows, traffic tiers, and order sizes without static, cluttered reports.</p>
+              <p><strong>Solution:</strong> Built an interactive Power BI dashboard powered by custom DAX measures and Field Parameters for instant dynamic KPI switching across delay, efficiency, and SLA metrics.</p>
+            </div>
+            <div class="pill-list">
+              <span class="pill">Power BI</span>
+              <span class="pill">DAX</span>
+              <span class="pill">Power Query</span>
+              <span class="pill">Data Modeling</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-gallery="pizza">View All 5 Pages</button>
+              <a href="https://github.com/Subhashana1234" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">GitHub &nearr;</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7. Little Eco Heroes — Gamified Awareness Platform -->
+        <article class="project-showcase-card" data-category="de">
+          <div class="browser-frame">
+            <div class="browser-topbar">
+              <div class="traffic-lights"><span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span></div>
+              <div class="browser-url">little-eco-heroes/planetary-health</div>
+              <span class="live-badge">GALLERY</span>
+            </div>
+            <div class="browser-viewport" data-reel data-manual>
+              <img src="Projects/6.Little%20Eco%20Heroes%20Gamified%20Awareness%20Platform%20for%20Planetary%20Health%20&%20Digital%20Well-Being/Mobile%20Game%20Addiction%20Dashboard.jpg" alt="Mobile Game Addiction Analytics Dashboard (Ages 10–18)" class="reel-slide active" data-lightbox />
+              <img src="Projects/6.Little%20Eco%20Heroes%20Gamified%20Awareness%20Platform%20for%20Planetary%20Health%20&%20Digital%20Well-Being/Story%20Mode%20UI%20Design.jpg" alt="Little Eco Heroes Story Mode UI" class="reel-slide" data-lightbox />
+              <img src="Projects/6.Little%20Eco%20Heroes%20Gamified%20Awareness%20Platform%20for%20Planetary%20Health%20&%20Digital%20Well-Being/Story%20Model%20UI%20Design.jpg" alt="Interactive Eco Levels (Home to World)" class="reel-slide" data-lightbox />
+              <img src="Projects/6.Little%20Eco%20Heroes%20Gamified%20Awareness%20Platform%20for%20Planetary%20Health%20&%20Digital%20Well-Being/Game%20Logo.jpg" alt="Little Eco Heroes Concept Logo" class="reel-slide" data-lightbox />
+              <div class="reel-controls"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="project-meta-top">
+              <span class="project-category-tag">Data Engineering &amp; Research</span>
+              <span class="pill accent">Planetary Health &amp; Well-Being</span>
+            </div>
+            <h3 class="project-title">Little Eco Heroes — Gamified Awareness Platform</h3>
+            <div class="psi-block">
+              <p><strong>Problem:</strong> Planetary health degradation and rising mobile game addiction among teenagers (ages 10–18) require redirecting screen time into meaningful environmental stewardship.</p>
+              <p><strong>Solution:</strong> Designed a story-driven mobile game spanning Home, School, Garden, Town, Country, and World levels, backed by a global-dataset analytics dashboard studying gaming hours, sleep patterns, and player motivations.</p>
+            </div>
+            <div class="pill-list">
+              <span class="pill">Data Analytics</span>
+              <span class="pill">Game Design</span>
+              <span class="pill">Behavioral Dashboard</span>
+              <span class="pill">Sustainability</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-gallery="ecoheroes">View Concept &amp; Dashboard (4)</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8. Retail Sales & Outlet Insights Dashboard -->
+        <article class="project-showcase-card" data-category="bi">
+          <div class="browser-frame">
+            <div class="browser-topbar">
+              <div class="traffic-lights"><span class="tl-red"></span><span class="tl-yellow"></span><span class="tl-green"></span></div>
+              <div class="browser-url">powerbi/retail-sales-outlet-insights</div>
+              <span class="live-badge">GALLERY</span>
+            </div>
+            <div class="browser-viewport" data-reel data-manual>
+              <img src="Projects/8.Retail%20Sales%20&%20Outlet%20Performance%20Dashboard/1749062340103.jpg" alt="Retail Sales & Outlet Performance Dashboard" class="reel-slide active" data-lightbox />
+              <img src="Projects/8.Retail%20Sales%20&%20Outlet%20Performance%20Dashboard/1749062732130.jpg" alt="Outlet Location & Fat Content Breakdown" class="reel-slide" data-lightbox />
+              <div class="reel-controls"></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="project-meta-top">
+              <span class="project-category-tag">BI &amp; Dashboards</span>
+              <span class="pill accent">Power BI Storytelling</span>
+            </div>
+            <h3 class="project-title">Retail Sales &amp; Outlet Insights Dashboard</h3>
+            <div class="psi-block">
+              <p><strong>Problem:</strong> Retail stakeholders needed clear visibility into how outlet size, location tier (Urban, Town, Rural), establishment year, and product fat content (Low Fat vs Regular) drive revenue and ratings.</p>
+              <p><strong>Solution:</strong> Built an interactive Power BI dashboard with dynamic slicers, establishment-year trend analysis, location-tier breakdowns, and category-level Low Fat vs Regular comparisons.</p>
+            </div>
+            <div class="pill-list">
+              <span class="pill">Power BI</span>
+              <span class="pill">DAX</span>
+              <span class="pill">Data Modeling</span>
+              <span class="pill">Visual Design</span>
+            </div>
+            <div class="project-actions">
+              <button type="button" class="btn btn-primary btn-sm" data-open-gallery="retail">View Dashboard Screens (2)</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STEP 4: Community & Leadership Spotlight
+       ===================================================================== -->
+  <section class="section section-alt" id="leadership">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Community &amp; Outreach</span>
+        <h2 class="section-title">Empowering Students &amp; STEM Outreach</h2>
+        <p class="section-subtitle">
+          Beyond analytics and engineering, I actively lead astronomy workshops, rural mathematics seminars, and career guidance programs across Sri Lanka.
+        </p>
+      </div>
+
+      <div class="leadership-grid">
+        <!-- Astronomical Society -->
+        <article class="leadership-card" id="leadership-astro">
+          <div class="leadership-head">
+            <img src="Volunteering/Astronomical%20Society/Astro%20Logo.jpg" alt="Astronomical Society UoC" class="leadership-logo" />
+            <div>
+              <h3 style="font-family:var(--font-display); font-size:1.2rem;">Organizer &amp; Astronomy Instructor</h3>
+              <p style="color:#67e8f9; font-size:0.9rem;">Astronomical Society of the University of Colombo</p>
+            </div>
+          </div>
+          <p style="color:var(--text-secondary); font-size:0.93rem;">
+            Conducted astronomy workshops, night-sky observation camps, and interactive STEM outreach sessions for school students to spark curiosity in physics and data-driven science.
+          </p>
+          <div class="photo-strip">
+            <img src="Volunteering/Astronomical%20Society/WhatsApp%20Image%202026-11-27%20at%2021.46.32.jpeg" alt="Astronomy Workshop Session" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Astronomical%20Society/WhatsApp%20Image%202026-11-27%20at%2021.46.33.jpeg" alt="Astronomy Outreach Presentation" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Astronomical%20Society/WhatsApp%20Image%202026-11-27%20at%2021.46.41.jpeg" alt="Student Observation Outreach" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Astronomical%20Society/WhatsApp%20Image%202026-11-27%20at%2021.46.43.jpeg" alt="Telescope & Night Sky Camp" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Astronomical%20Society/WhatsApp%20Image%202026-11-27%20at%2021.46.45.jpeg" alt="STEM Interactive Session" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Astronomical%20Society/WhatsApp%20Image%202026-11-27%20at%2021.46.57.jpeg" alt="School Astronomy Seminar" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Astronomical%20Society/WhatsApp%20Image%202026-11-27%20at%2021.47.00.jpeg" alt="Astronomy Society Team" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Astronomical%20Society/WhatsApp%20Image%202026-11-27%20at%2021.47.01.jpeg" alt="Astronomy Outreach Group" class="photo-thumb" data-lightbox />
+          </div>
+        </article>
+
+        <!-- Sasnaka Sansada -->
+        <article class="leadership-card" id="leadership-sasnaka">
+          <div class="leadership-head">
+            <img src="Volunteering/Sasnaka/Sasnaka%20Logo.jpg" alt="Sasnaka Sansada Foundation" class="leadership-logo" />
+            <div>
+              <h3 style="font-family:var(--font-display); font-size:1.2rem;">Project Coordinator &amp; Resource Person</h3>
+              <p style="color:#67e8f9; font-size:0.9rem;">Sasnaka Sansada Foundation</p>
+            </div>
+          </div>
+          <p style="color:var(--text-secondary); font-size:0.93rem;">
+            Supported the <strong>SALE Project</strong> with the ILO &amp; Ceylon Chamber of Commerce; served as Resource Person for <strong>Niyatha Jaya Sadaha Maga</strong> (A/L career guidance) and <strong>Ganitha Saviya</strong> (O/L mathematics seminars in rural schools).
+          </p>
+          <div class="photo-strip">
+            <img src="Volunteering/Sasnaka/WhatsApp%20Image%202026-11-27%20at%2021.47.03.jpeg" alt="Sasnaka Sansada Seminar" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Sasnaka/WhatsApp%20Image%202026-11-27%20at%2021.47.10.jpeg" alt="Ganitha Saviya Mathematics Outreach" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Sasnaka/WhatsApp%20Image%202026-11-27%20at%2021.47.36.jpeg" alt="Career Guidance Workshop" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Sasnaka/WhatsApp%20Image%202026-11-27%20at%2021.47.38.jpeg" alt="Student Mentoring Session" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Sasnaka/WhatsApp%20Image%202026-11-27%20at%2021.47.39.jpeg" alt="Community Leadership Team" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Sasnaka/WhatsApp%20Image%202026-11-28%20at%2019.46.40.jpeg" alt="Sasnaka Outreach Session" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Sasnaka/WhatsApp%20Image%202026-11-28%20at%2019.47.00.jpeg" alt="Sasnaka Volunteer Program" class="photo-thumb" data-lightbox />
+            <img src="Volunteering/Sasnaka/WhatsApp%20Image%202026-11-28%20at%2019.47.03.jpeg" alt="Sasnaka Community Event" class="photo-thumb" data-lightbox />
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       STEP 4: Get In Touch & Footer
+       ===================================================================== -->
+  <footer class="section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div>
+          <span class="section-kicker">Contact &amp; Inquiries</span>
+          <h2 class="section-title">Let's Build Something <span class="gradient-text">Data-Driven</span></h2>
+          <p class="section-subtitle">
+            Open to Data Analyst, BI Developer, and Analytics Engineer opportunities. Reach out directly or send a message using the form.
+          </p>
+
+          <div class="contact-cards">
+            <div class="contact-card">
+              <div class="contact-card-left">
+                <div class="contact-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-size:0.78rem; color:var(--text-muted);">Email</div>
+                  <a href="mailto:ravindusubhashanagamage@gmail.com" style="font-weight:600; font-size:0.94rem;">ravindusubhashanagamage@gmail.com</a>
+                </div>
+              </div>
+              <button type="button" id="copy-email-btn" class="btn btn-secondary btn-sm">Copy</button>
+            </div>
+
+            <a href="https://www.linkedin.com/in/subhashana-gamage1234" target="_blank" rel="noopener" class="contact-card">
+              <div class="contact-card-left">
+                <div class="contact-icon" style="background:var(--cyan-soft); color:var(--cyan);">in</div>
+                <div>
+                  <div style="font-size:0.78rem; color:var(--text-muted);">LinkedIn</div>
+                  <div style="font-weight:600; font-size:0.94rem;">linkedin.com/in/subhashana-gamage1234</div>
+                </div>
+              </div>
+              <span style="color:var(--text-secondary);">&nearr;</span>
+            </a>
+
+            <a href="https://github.com/Subhashana1234" target="_blank" rel="noopener" class="contact-card">
+              <div class="contact-card-left">
+                <div class="contact-icon">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+                  </svg>
+                </div>
+                <div>
+                  <div style="font-size:0.78rem; color:var(--text-muted);">GitHub</div>
+                  <div style="font-weight:600; font-size:0.94rem;">github.com/Subhashana1234</div>
+                </div>
+              </div>
+              <span style="color:var(--text-secondary);">&nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Working Contact Form -->
+        <form class="contact-form" id="contact-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cf-name">Your Name</label>
+              <input id="cf-name" type="text" placeholder="Jane Doe" required />
+            </div>
+            <div class="form-group">
+              <label for="cf-email">Your Email</label>
+              <input id="cf-email" type="email" placeholder="jane@company.com" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="cf-subject">Subject</label>
+            <input id="cf-subject" type="text" placeholder="Data Analyst Opportunity / Project Collaboration" />
+          </div>
+          <div class="form-group">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" rows="4" placeholder="Tell me about your team, data challenge, or project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Message</button>
+          <div class="form-status" id="form-status" role="status"></div>
+        </form>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 Subhashana Gamage &bull; Nugegoda, Sri Lanka (+94 76 287 4680)</span>
+        <div style="display:flex; gap:18px;">
+          <a href="#hero-track">Back to Top &uarr;</a>
+          <a href="CV/Subhashana%20Gamage%20CV.pdf" download="Subhashana_Gamage_CV.pdf">Download CV</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox Modal with Prev/Next Arrows -->
+  <div class="modal-backdrop" id="lightbox-modal" role="dialog" aria-modal="true" aria-label="Image preview">
+    <div class="modal-dialog">
+      <button class="modal-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      <div style="position:relative; display:flex; align-items:center; justify-content:center;">
+        <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous image">&#8249;</button>
+        <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+        <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next image">&#8250;</button>
+      </div>
+      <p id="lightbox-caption" style="margin-top:12px; color:var(--text-secondary); font-size:0.9rem; text-align:center;"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
