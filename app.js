@@ -254,6 +254,15 @@ function initLightbox() {
       ['Projects/2.SAGT External Repair Item Tracker/Procurement Process.jpg', 'SAGT Repair Tracker — Procurement Workflow'],
       ['Projects/2.SAGT External Repair Item Tracker/Repair Item Dispatch page.jpg', 'SAGT Repair Tracker — Dispatch Page']
     ],
+    cleany: [
+      ['Projects/Cleany AI/Screenshot 2026-11-30 094632.png', 'Cleany AI — Dataset Health Overview'],
+      ['Projects/Cleany AI/Screenshot 2026-11-30 094646.png', 'Cleany AI — SOP-Style Data Audit'],
+      ['Projects/Cleany AI/Screenshot 2026-11-30 094657.png', 'Cleany AI — Missing Values & Outlier Review'],
+      ['Projects/Cleany AI/Screenshot 2026-11-30 094713.png', 'Cleany AI — Plain-English AI Commands'],
+      ['Projects/Cleany AI/Screenshot 2026-11-30 094725.png', 'Cleany AI — Step Verification'],
+      ['Projects/Cleany AI/Screenshot 2026-11-30 094751.png', 'Cleany AI — Formatting & Standardization'],
+      ['Projects/Cleany AI/Screenshot 2026-11-30 094819.png', 'Cleany AI — Analysis-Ready Export']
+    ],
     oracle: [
       ['Projects/3.Procurement Analytics Purchase Requisition & Order Monitoring via Oracle OTBI/Capex Open PO.jpg', 'Oracle OTBI — CapEx Open PO'],
       ['Projects/3.Procurement Analytics Purchase Requisition & Order Monitoring via Oracle OTBI/Capex Pending POR.jpg', 'Oracle OTBI — CapEx Pending POR'],
